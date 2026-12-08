@@ -65,6 +65,9 @@ export default defineConfig(({ command }) => {
 				project: './project.inlang',
 				outdir: './src/lib/paraglide',
 				emitTsDeclarations: true,
+				// Paraglide 3 defaults to virtual message modules. The inline CSV
+				// worker bundles those imports without the Vite plugin's resolver.
+				outputStructure: 'message-modules',
 				strategy: ['url', 'preferredLanguage', 'baseLocale'],
 				urlPatterns: [
 					{
